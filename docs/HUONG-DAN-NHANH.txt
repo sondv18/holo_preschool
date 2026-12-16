@@ -1,0 +1,48 @@
+HOLO Preschool - HƯỚNG DẪN NHANH (bản chạy trên máy Windows)
+==========================================================
+
+1. KHỞI ĐỘNG
+   - Bấm biểu tượng "HOLO Preschool" trên màn hình. Cửa sổ ứng dụng tự mở.
+   - Biểu tượng nhỏ ở khay hệ thống (góc phải thanh tác vụ): bấm đúp để mở lại
+     cửa sổ; chuột phải để Sao lưu ngay / Mở thư mục dữ liệu / Thoát.
+   - Muốn dùng Chrome: chuột phải biểu tượng khay > Mở bằng trình duyệt (hoặc
+     Sao chép địa chỉ rồi dán vào trình duyệt). Chỉ mở được trên chính máy này;
+     điện thoại, máy tính bảng của giáo viên cùng dùng thì bật truy cập qua Wi-Fi
+     (mạng LAN), hoặc cài bản máy chủ (VPS), xem docs/04-cai-dat-vps.md.
+   - Lần đầu: tạo tài khoản chủ trường.
+
+2. BẮT ĐẦU
+   - Cài đặt > Trường & chính sách: tên trường, địa chỉ, số điện thoại, ngày học
+     trong tuần, ngày nghỉ lễ, giờ chốt suất ăn, giờ đón muộn nhất, phí đón muộn,
+     tỷ lệ hoàn tiền ăn, tài khoản ngân hàng (cho mã VietQR).
+   - Danh mục: năm học, phụ phí (đồ dùng, xe đưa đón, ngoại khóa), phòng, cơ sở.
+   - Nhân sự: giáo viên, bảo mẫu, văn phòng, kế toán, bếp; tạo tài khoản khi
+     người đó cần đăng nhập (giáo viên chỉ thấy lớp mình).
+   - Lớp học > Thêm lớp (khối, giáo viên, sĩ số, học phí tháng, tiền ăn/ngày).
+   - Trẻ > Thêm trẻ (ảnh, dị ứng) > mở hồ sơ > thêm phụ huynh và người được đón
+     (có ảnh) > Xếp lớp.
+
+3. MỖI NGÀY
+   - Phụ huynh báo nghỉ: mở hồ sơ trẻ > Báo nghỉ (trước giờ chốt thì được hoàn
+     tiền ăn).
+   - Điểm danh: chọn lớp, bấm Đến lớp khi trẻ tới. Chiều bấm Giao trẻ, chỉ chọn
+     người có ảnh trong danh sách, đối chiếu mặt và giấy tờ. Người lạ: KHÔNG giao,
+     báo quản lý và gọi phụ huynh.
+   - Bếp: Suất ăn xem số suất từng lớp và cảnh báo dị ứng theo thực đơn tuần.
+   - Giáo viên ghi Nhận xét (sổ liên lạc), cân đo, sự cố trong hồ sơ trẻ.
+
+4. CUỐI THÁNG
+   - Học phí > Lập phí tháng > Phiếu báo phí (in, có mã VietQR) > Thu tiền.
+   - Công nợ, phiếu thu / hoàn; Thu chi > kiểm két cuối ngày; Tiền lương > chốt kỳ.
+
+5. DỮ LIỆU & SAO LƯU
+   - Dữ liệu nằm ở %LOCALAPPDATA%\PreschoolHoloAI\data (bản portable: thư mục
+     data cạnh PreschoolHoloAI.exe). Đây là dữ liệu trẻ em: giữ kín, không gửi
+     cho người ngoài.
+   - Tự sao lưu mỗi ngày và mỗi lần thoát, vào thư mục data\backups.
+   - Khi chuyển sang máy khác: chép nguyên thư mục data (gồm cả file secret.key).
+
+6. GỠ CÀI ĐẶT
+   - Bộ cài hỏi có xóa dữ liệu không. Chọn Không nếu sẽ cài lại.
+
+Mã nguồn và giấy phép: GPL-3.0-or-later, xem LICENSE.txt và README.
