@@ -306,7 +306,7 @@ export function generateMonthly(ctx: AppContext, actor: Actor, i: z.infer<typeof
             qty: days.length,
             unitPrice: m.meal_price,
             amount: days.length * m.meal_price,
-            note: `${days.length} ngày × ${m.meal_price}`,
+            note: `${days.length} ngày × ${Number(m.meal_price).toLocaleString('vi-VN')}`,
             days,
             refType: 'member',
             refId: m.id,

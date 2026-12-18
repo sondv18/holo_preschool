@@ -64,7 +64,7 @@ export default function Attendance() {
                 </option>
               ))}
             </Select>
-            <Input type="date" className="w-40" value={day} max={todayIso()} onChange={(e) => set('day', e.target.value || todayIso())} />
+            <Input type="date" className="w-44!" value={day} max={todayIso()} onChange={(e) => set('day', e.target.value || todayIso())} />
           </>
         }
       />

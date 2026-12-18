@@ -36,7 +36,7 @@ function MealDay() {
   const d = q.data;
   return (
     <div className="space-y-4">
-      <Input type="date" className="w-44" value={day} onChange={(e) => setDay(e.target.value || todayIso())} />
+      <Input type="date" className="w-44!" value={day} onChange={(e) => setDay(e.target.value || todayIso())} />
       {!d ? (
         <Loading />
       ) : (
