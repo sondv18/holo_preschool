@@ -24,8 +24,8 @@ export default function Classes() {
   if (!list.data) return <Loading />;
   return (
     <div>
-      <PageHeader title={t('Lớp học')} actions={can('class.manage') && <Button onClick={() => setForm(true)}>{t('+ Thêm lớp')}</Button>} />
-      <div className="mb-3 flex flex-wrap gap-2">
+      <PageHeader title={t('Lớp học')} actions={can('class.manage') && <Button data-tour="classes-new" onClick={() => setForm(true)}>{t('+ Thêm lớp')}</Button>} />
+      <div data-tour="classes-filter" className="mb-3 flex flex-wrap gap-2">
         <Select className="w-48" value={yearId} onChange={(e) => setYearId(e.target.value)}>
           <option value="">{t('Mọi năm học')}</option>
           {cat.years.map((y) => (
@@ -42,7 +42,7 @@ export default function Classes() {
       {list.data.length === 0 ? (
         <Empty title={t('Chưa có lớp nào')}>{t('Thêm năm học trong Danh mục, rồi thêm lớp theo khối tuổi.')}</Empty>
       ) : (
-        <Card>
+        <Card tour="classes-list">
           <div className="divide-y divide-slate-100">
             {list.data.map((c) => (
               <button key={c.id} type="button" onClick={() => nav(`/classes/${c.id}`)} className="flex w-full flex-wrap items-center gap-3 py-2 text-left hover:bg-slate-50">

@@ -22,8 +22,9 @@ export default function Catalog() {
     setEdit(tab === 'years' ? { kind: 'year', v: null } : tab === 'services' ? { kind: 'service', v: null } : tab === 'rooms' ? { kind: 'room', v: null } : { kind: 'branch', v: null });
   return (
     <div>
-      <PageHeader title={t('Danh mục')} actions={can && <Button onClick={add}>{t('+ Thêm')}</Button>} />
+      <PageHeader title={t('Danh mục')} actions={can && <Button data-tour="catalog-add" onClick={add}>{t('+ Thêm')}</Button>} />
       <Tabs
+        tour="catalog-tabs"
         value={tab}
         onChange={setTab}
         items={[
@@ -33,7 +34,7 @@ export default function Catalog() {
           { id: 'branches', label: t('Cơ sở ({n})', { n: cat.branches.length }) },
         ]}
       />
-      <Card>
+      <Card tour="catalog-list">
         <div className="divide-y divide-slate-100">
           {tab === 'years' &&
             cat.years.map((y) => (

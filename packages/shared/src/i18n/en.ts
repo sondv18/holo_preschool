@@ -889,4 +889,7 @@ export const EN: Record<string, string> = {
 
   // Mầm non: nhật ký
   'Ghi lại ai xem hồ sơ trẻ, giao trẻ, sửa, hủy, miễn giảm, hoàn tiền, lúc nào và lý do.': 'Records who viewed child profiles, handed children over, edited, voided, discounted or refunded, when, and why.',
+
+  // Module Hướng dẫn
+  'Hướng dẫn': 'Guide',
 };

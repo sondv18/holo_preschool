@@ -56,7 +56,7 @@ export default function Attendance() {
         title={t('Điểm danh')}
         subtitle={r ? t('{c} · giờ đón muộn nhất {h}', { c: r.className, h: r.pickupEnd }) : undefined}
         actions={
-          <>
+          <div data-tour="attendance-pick" className="flex flex-wrap gap-2">
             <Select value={classId} onChange={(e) => set('classId', e.target.value)}>
               {active.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -65,7 +65,7 @@ export default function Attendance() {
               ))}
             </Select>
             <Input type="date" className="w-44!" value={day} max={todayIso()} onChange={(e) => set('day', e.target.value || todayIso())} />
-          </>
+          </div>
         }
       />
       {classes.data && active.length === 0 && (
@@ -74,7 +74,7 @@ export default function Attendance() {
       {classId && !r && <Loading />}
       {r && (
         <>
-          <div className="mb-4 flex flex-wrap gap-2">
+          <div data-tour="attendance-counts" className="mb-4 flex flex-wrap gap-2">
             <button type="button" onClick={() => setFilter('')}>
               <Badge color={filter === '' ? 'blue' : 'slate'}>
                 {t('Tất cả')} {r.counts.total}
@@ -89,7 +89,7 @@ export default function Attendance() {
             ))}
           </div>
           {!today && <p className="mb-3 text-sm text-amber-700">{t('Đang xem ngày đã qua: chỉ xem, không đón trả.')}</p>}
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div data-tour="attendance-roll" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {r.items
               .filter((i) => !filter || i.state === filter)
               .map((i) => (

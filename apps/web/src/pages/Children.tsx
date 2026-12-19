@@ -32,11 +32,11 @@ export default function Children() {
             <Button variant="outline" onClick={() => download('/children/export', 'danh-sach-tre.xlsx').catch((e) => toast(errMsg(e), 'error'))}>
               {t('Xuất Excel')}
             </Button>
-            {can('child.manage') && <Button onClick={() => setForm(true)}>{t('+ Thêm trẻ')}</Button>}
+            {can('child.manage') && <Button data-tour="children-add" onClick={() => setForm(true)}>{t('+ Thêm trẻ')}</Button>}
           </>
         }
       />
-      <div className="mb-3 flex flex-wrap gap-2">
+      <div data-tour="children-filter" className="mb-3 flex flex-wrap gap-2">
         <Input className="w-72" placeholder={t('Tìm tên, mã, tên hoặc SĐT phụ huynh…')} value={q} onChange={(e) => setQ(e.target.value)} />
         <Select className="w-44" value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="">{t('Mọi trạng thái')}</option>
@@ -60,7 +60,7 @@ export default function Children() {
       ) : list.data.length === 0 ? (
         <Empty title={t('Không có trẻ nào')} />
       ) : (
-        <Card>
+        <Card tour="children-list">
           <div className="divide-y divide-slate-100">
             {list.data.map((c) => (
               <Link key={c.id} to={`/children/${c.id}`} className="flex flex-wrap items-center gap-3 py-2 hover:bg-slate-50">
