@@ -256,14 +256,12 @@ const meals: TourDef = {
     },
     {
       target: 'meals-count',
-      optional: true,
       title: 'Tổng suất ăn',
       body: 'Tính từ trẻ đã đến và trẻ chưa đến nhưng không báo nghỉ. Báo nghỉ trước giờ chốt thì không tính suất và được trừ tiền ăn.',
       side: 'bottom',
     },
     {
       target: 'meals-allergy',
-      optional: true,
       title: 'Cảnh báo dị ứng',
       body: 'Danh sách trẻ dị ứng trong ngày. Món có chất trùng với dị ứng của bé nào thì hiện "Trùng món" để bếp đổi món riêng.',
       side: 'top',

@@ -56,8 +56,8 @@ export default function Attendance() {
         title={t('Điểm danh')}
         subtitle={r ? t('{c} · giờ đón muộn nhất {h}', { c: r.className, h: r.pickupEnd }) : undefined}
         actions={
-          <div data-tour="attendance-pick" className="flex flex-wrap gap-2">
-            <Select value={classId} onChange={(e) => set('classId', e.target.value)}>
+          <>
+            <Select data-tour="attendance-pick" value={classId} onChange={(e) => set('classId', e.target.value)}>
               {active.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.code} · {c.name}
@@ -65,7 +65,7 @@ export default function Attendance() {
               ))}
             </Select>
             <Input type="date" className="w-44!" value={day} max={todayIso()} onChange={(e) => set('day', e.target.value || todayIso())} />
-          </div>
+          </>
         }
       />
       {classes.data && active.length === 0 && (
