@@ -146,14 +146,18 @@ pnpm typecheck && pnpm lint && pnpm build
 
 # Trên app đang chạy (Edge hoặc Chrome có sẵn trên máy; tài khoản thử, không dùng dữ liệu thật):
 PS_E2E_URL=http://127.0.0.1:48190 PS_E2E_USER=<chủ> PS_E2E_PASS=<mk> \
-PS_E2E_USER2=<nhân viên> PS_E2E_PASS2=<mk> PS_E2E_SHOTS=./tour-shots node scripts/tour-e2e.ts
+PS_E2E_USER2=<quản lý> PS_E2E_PASS2=<mk> ... PS_E2E_USER6=<nhà bếp> PS_E2E_PASS6=<mk> PS_E2E_SHOTS=./tour-shots node scripts/tour-e2e.ts
 ```
 
 Kịch bản e2e báo lỗi (thoát mã 1) nếu phần tử `data-tour` của một bước không có trên màn hình tương ứng
 (trừ bước `optional`), nếu tour không hiện popover, hoặc còn lớp phủ sau bước cuối. Với hành trình, nó báo lỗi
 nếu thứ tự màn khác `journeySegments` theo quyền, số "Màn x/y" sai, bộ đếm bước vượt tổng, "Trước" ở đầu màn 2
 không về cuối màn 1, "Bỏ qua" không dừng, "Tiếp tục từ chỗ dừng" mở sai bước, hoặc ❓ > "Từ màn này đến hết" ở màn
-giữa không đi đúng tới hết. Kịch bản chỉ đọc, không ghi dữ liệu. Nên chạy trên dữ liệu mẫu
+giữa không đi đúng tới hết, hoặc tổng "Bước x/y" của một màn đổi giữa chừng. Mỗi màn có bước có điều kiện còn được
+chạy lại bằng ❓ > "Chỉ màn này" khi API trả chậm: bước và bộ đếm phải giống khi đã tải xong. Màn hiện cho vai trò mà
+gọi GET bị từ chối 403 (quyền menu khác quyền máy chủ) cũng là lỗi. Trình duyệt chạy tiếng Việt (`--lang=vi-VN`,
+locale vi-VN, múi giờ Asia/Ho_Chi_Minh); tài khoản thử `PS_E2E_USER`, `PS_E2E_USER2` … `PS_E2E_USER9` (mỗi vai trò một tài khoản).
+Kịch bản chỉ đọc, không ghi dữ liệu. Nên chạy trên dữ liệu mẫu
 (`node scripts/seed-demo.mjs`) để có lớp, trẻ, điểm danh cho các bước có điều kiện.
 
 ## Chép sang app HOLO khác (Daycare...)
@@ -177,6 +181,10 @@ thứ tự hành trình) và `scripts/tour-e2e.ts` (sửa khóa localStorage `ho
 6. Tổng quan: `<OnboardingChecklist />`. Cài đặt › Tài khoản: `<OnboardingSettingsCard />`.
 7. `LangSwitch.tsx`: `data-tour="lang-switch"`; `Appearance.tsx`: `data-tour="settings-appearance"`.
 8. `data-tour` cho các màn có tour.
+
+- Bước đầu của màn có bước có điều kiện phải chờ dữ liệu: trang chỉ gắn `data-tour` của bước đầu khi dữ liệu đã tải
+  (`data-tour={sẵn sàng ? 'x' : undefined}`: Trẻ, Điểm danh, Báo cáo; Lớp học vẽ cả màn sau khi tải), bước có điều kiện
+  đứng sau. Nếu không, bấm ❓ lúc đang tải sẽ bỏ sớm bước có điều kiện và hiện "Xong" quá sớm. Màn mới thêm tour phải làm theo.
 
 ## Giới hạn hiện tại
 
