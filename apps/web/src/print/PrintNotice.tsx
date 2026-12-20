@@ -7,7 +7,7 @@ import { CHARGE_KIND_LABELS, type FeeNoticeDto } from '@preschool/shared';
 import { api } from '../lib/api.ts';
 import { autoPrint } from '../lib/print.ts';
 import { t } from '../lib/i18n.ts';
-import { fmtNum } from '../lib/format.ts';
+import { fmtNum, todayIso } from '../lib/format.ts';
 import { QrImage } from '../components/QrImage.tsx';
 
 /** Khoản tính theo ngày (tiền ăn, hoàn tiền ăn): hiện số ngày × đơn giá; khoản khác chỉ hiện thành tiền. */
@@ -16,7 +16,7 @@ const perDay = (k: string) => k === 'meal' || k === 'meal_refund';
 export default function PrintNotice() {
   const { id } = useParams();
   const [sp] = useSearchParams();
-  const period = sp.get('period') ?? new Date().toISOString().slice(0, 7);
+  const period = sp.get('period') ?? todayIso().slice(0, 7);
   const q = useQuery({ queryKey: ['notice', id, period], queryFn: () => api.get<FeeNoticeDto>(`/fees/notice/${id}?period=${period}`) });
   useEffect(() => {
     if (q.data) autoPrint();
