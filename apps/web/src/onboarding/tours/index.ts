@@ -150,18 +150,17 @@ const classes: TourDef = {
   perms: ['class.view'],
   steps: [
     {
-      target: 'classes-new',
-      route: '/classes',
-      optional: true,
-      title: 'Thêm lớp',
-      body: 'Chọn năm học, khối tuổi, phòng, giáo viên chủ nhiệm và bảo mẫu, sĩ số tối đa, học phí tháng và tiền ăn mỗi ngày.',
-      side: 'bottom',
-    },
-    {
       target: 'classes-filter',
       route: '/classes',
       title: 'Lọc theo năm học',
       body: 'Xem lớp của từng năm học; chọn hiện cả lớp đã đóng khi cần tra lại.',
+      side: 'bottom',
+    },
+    {
+      target: 'classes-new',
+      optional: true,
+      title: 'Thêm lớp',
+      body: 'Chọn năm học, khối tuổi, phòng, giáo viên chủ nhiệm và bảo mẫu, sĩ số tối đa, học phí tháng và tiền ăn mỗi ngày.',
       side: 'bottom',
     },
     {
@@ -183,18 +182,17 @@ const children: TourDef = {
   perms: ['child.view'],
   steps: [
     {
-      target: 'children-add',
-      route: '/children',
-      optional: true,
-      title: 'Thêm trẻ',
-      body: 'Nhập họ tên, ngày sinh, dị ứng, sức khỏe rồi xếp vào lớp. Xuất Excel danh sách khi cần.',
-      side: 'bottom',
-    },
-    {
       target: 'children-filter',
       route: '/children',
       title: 'Tìm trẻ',
       body: 'Tìm theo tên, mã, tên hoặc số điện thoại phụ huynh; lọc theo trạng thái và lớp.',
+      side: 'bottom',
+    },
+    {
+      target: 'children-add',
+      optional: true,
+      title: 'Thêm trẻ',
+      body: 'Nhập họ tên, ngày sinh, dị ứng, sức khỏe rồi xếp vào lớp. Xuất Excel danh sách khi cần.',
       side: 'bottom',
     },
     {

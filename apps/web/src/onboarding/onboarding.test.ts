@@ -302,6 +302,37 @@ describe('Nội dung tour', () => {
   });
 });
 
+describe('Bấm ❓ khi màn đang tải không bỏ sớm bước có điều kiện', () => {
+  // Bước đầu màn bắt buộc (engine chờ phần tử) và trang chỉ gắn data-tour của nó khi dữ liệu đã tải: lúc engine dò các
+  // bước có điều kiện cùng màn (để tính "Bước x/y" và nút "Tiếp" / "Xong") thì danh sách đã có trên màn hình.
+  const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const cases: { tour: string; page: string; gate: RegExp }[] = [
+    { tour: 'children', page: 'pages/Children.tsx', gate: /data-tour=\{list\.data \? 'children-filter' : undefined\}/ },
+    { tour: 'attendance', page: 'pages/Attendance.tsx', gate: /data-tour=\{tourReady \? 'attendance-pick' : undefined\}/ },
+    { tour: 'classes', page: 'pages/Classes.tsx', gate: /if \(!list\.data\) return <Loading \/>;[\s\S]*data-tour="classes-filter"/ },
+    { tour: 'reports', page: 'pages/Reports.tsx', gate: /data-tour=\{q\.data \? 'reports-filter' : undefined\}/ },
+  ];
+  it.each(cases)('tour $tour: bước đầu bắt buộc, gắn khi dữ liệu đã tải, các bước có điều kiện đứng sau', ({ tour, page, gate }) => {
+    const t = TOURS.find((x) => x.id === tour)!;
+    const first = t.steps[0]!;
+    expect(first.optional).toBeFalsy();
+    expect(first.route).toBe(t.routes![0]);
+    expect(t.steps.slice(1).some((x) => x.optional)).toBe(true);
+    expect(fs.readFileSync(path.join(web, page), 'utf8')).toMatch(gate);
+  });
+  it('mọi tour: bước có điều kiện không đứng đầu màn', () => {
+    for (const t of TOURS) if (t.id !== 'welcome') expect(t.steps[0]!.optional, t.id).toBeFalsy();
+  });
+  it('màn Điểm danh: tourReady chỉ đúng khi đã có danh sách điểm danh hoặc chắc chắn chưa có lớp', () => {
+    expect(fs.readFileSync(path.join(web, 'pages/Attendance.tsx'), 'utf8')).toContain('const tourReady = !!classes.data && (active.length === 0 || !!roll.data);');
+  });
+  it('Tổng quan không tải lười: danh sách việc cần làm có ngay khi bấm ❓', () => {
+    const app = fs.readFileSync(path.join(web, 'App.tsx'), 'utf8');
+    expect(app).toMatch(/^import Dashboard from '\.\/pages\/Dashboard\.tsx';$/m);
+    expect(app).not.toMatch(/lazy\(\(\) => import\('\.\/pages\/Dashboard\.tsx'\)\)/);
+  });
+});
+
 describe('Selector data-tour có trong giao diện', () => {
   // Kiểm tra tĩnh: mỗi tên data-tour mà tour dùng phải được gắn trong mã nguồn giao diện.
   // Kiểm tra trên màn hình thật (desktop + điện thoại): scripts/tour-selectors.e2e.ts (Playwright).
@@ -318,6 +349,8 @@ describe('Selector data-tour có trong giao diện', () => {
   const declared = new Set<string>();
   // data-tour="..." trên phần tử, hoặc tour="..." của Card / Tabs (components/ui.tsx đặt thành data-tour)
   for (const f of files) for (const m of fs.readFileSync(f, 'utf8').matchAll(/\b(?:data-)?tour="([^"]+)"/g)) declared.add(m[1]!);
+  // data-tour={sẵn sàng ? 'x' : undefined}: chỉ gắn khi dữ liệu đã tải (bước đầu màn chờ dữ liệu)
+  for (const f of files) for (const m of fs.readFileSync(f, 'utf8').matchAll(/\b(?:data-)?tour=\{[^}?]+\? '([^']+)' : undefined\}/g)) declared.add(m[1]!);
 
   for (const t of TOURS) {
     it(`tour ${t.id}`, () => {

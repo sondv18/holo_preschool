@@ -19,7 +19,7 @@ export function ReportSection() {
   const r = q.data;
   return (
     <div>
-      <div data-tour="reports-filter" className="mb-4 flex flex-wrap items-center justify-between gap-2 print:hidden">
+      <div data-tour={q.data ? 'reports-filter' : undefined} className="mb-4 flex flex-wrap items-center justify-between gap-2 print:hidden">
         <PeriodPicker value={p} onChange={setP} />
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => window.print()}>

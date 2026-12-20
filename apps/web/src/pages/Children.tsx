@@ -36,7 +36,7 @@ export default function Children() {
           </>
         }
       />
-      <div data-tour="children-filter" className="mb-3 flex flex-wrap gap-2">
+      <div data-tour={list.data ? 'children-filter' : undefined} className="mb-3 flex flex-wrap gap-2">
         <Input className="w-72" placeholder={t('Tìm tên, mã, tên hoặc SĐT phụ huynh…')} value={q} onChange={(e) => setQ(e.target.value)} />
         <Select className="w-44" value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="">{t('Mọi trạng thái')}</option>

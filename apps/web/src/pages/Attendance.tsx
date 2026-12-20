@@ -43,6 +43,9 @@ export default function Attendance() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [classId, active.length]);
   const roll = useQuery({ queryKey: ['roll', classId, day], queryFn: () => api.get<RollDto>(`/attendance?classId=${classId}&day=${day}`), enabled: !!classId });
+  // Hướng dẫn: bước đầu màn chỉ có khi danh sách đã tải (hoặc biết chắc chưa có lớp), để bộ đếm "Bước x/y" và các bước
+  // có điều kiện (đếm trạng thái, danh sách trẻ) tính đúng cả khi bấm ❓ lúc đang tải.
+  const tourReady = !!classes.data && (active.length === 0 || !!roll.data);
   const [filter, setFilter] = useState<DayState | ''>('');
   const [out, setOut] = useState<RollItemDto | null>(null);
   const [note, setNote] = useState<RollItemDto | null>(null);
@@ -57,7 +60,7 @@ export default function Attendance() {
         subtitle={r ? t('{c} · giờ đón muộn nhất {h}', { c: r.className, h: r.pickupEnd }) : undefined}
         actions={
           <>
-            <Select data-tour="attendance-pick" value={classId} onChange={(e) => set('classId', e.target.value)}>
+            <Select data-tour={tourReady ? 'attendance-pick' : undefined} value={classId} onChange={(e) => set('classId', e.target.value)}>
               {active.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.code} · {c.name}
