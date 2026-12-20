@@ -81,7 +81,7 @@ export function cashBook(ctx: AppContext, actor: Actor, day: string): CashBookDt
       .map(entryDto),
     payments: ctx.db
       .all<Row>('SELECT p.code, p.kind, p.method, p.amount, p.status, s.name FROM fee_payments p JOIN children s ON s.id = p.child_id WHERE p.day = ? ORDER BY p.created_at DESC', day)
-      .map((r) => ({ code: r.code, kind: r.kind, studentName: r.name, method: r.method, amount: r.amount, status: r.status })),
+      .map((r) => ({ code: r.code, kind: r.kind, childName: r.name, method: r.method, amount: r.amount, status: r.status })),
   };
 }
 

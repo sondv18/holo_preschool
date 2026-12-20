@@ -396,7 +396,7 @@ export async function registerRoutes(app: FastifyInstance, ctx: AppContext): Pro
   });
   app.get(`${P}/payroll/export`, async (req, reply) => {
     const r = Range(req.query);
-    return xlsx(reply, `tien-cong_${r.from}_${r.to}.xlsx`, await reports.payrollXlsx(ctx, actorOf(req), r.from, r.to, reqLang(req)));
+    return xlsx(reply, `tien-luong_${r.from}_${r.to}.xlsx`, await reports.payrollXlsx(ctx, actorOf(req), r.from, r.to, reqLang(req)));
   });
   app.get(`${P}/children/export`, async (req, reply) => xlsx(reply, 'danh-sach-tre.xlsx', await reports.childrenXlsx(ctx, actorOf(req), reqLang(req))));
   app.get(`${P}/fees/debts/export`, async (req, reply) => xlsx(reply, 'cong-no.xlsx', await reports.debtsXlsx(ctx, actorOf(req), reqLang(req))));

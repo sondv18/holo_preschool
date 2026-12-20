@@ -150,7 +150,7 @@ export const EN: Record<string, string> = {
   'Mã BIN ngân hàng phải gồm 6 chữ số': 'Bank BIN must be 6 digits',
   'Số tài khoản không hợp lệ': 'Invalid account number',
 
-  // Giai đoạn 2: tiền công, thu chi, khách, báo cáo
+  // Giai đoạn 2: tiền lương, thu chi, khách, báo cáo
   'Hôm nay': 'Today',
   'Tuần này': 'This week',
   'Tháng này': 'This month',
@@ -284,7 +284,6 @@ export const EN: Record<string, string> = {
   'Lý do được ghi vào nhật ký thao tác cùng tên người làm và thời điểm.': 'The reason is saved in the activity log with who did it and when.',
   'Chưa xếp phòng': 'No room yet',
   'Chưa có giáo viên': 'No teacher yet',
-  'Còn {n} buổi': '{n} sessions left',
   'Phòng': 'Room',
   'Giáo viên': 'Teacher',
   'Sửa lớp {c}': 'Edit class {c}',
@@ -300,7 +299,6 @@ export const EN: Record<string, string> = {
   'Tìm tên, mã, số điện thoại…': 'Search name, code, phone…',
   'Lớp': 'Class',
   'Chọn lớp': 'Choose a class',
-  '{n} buổi': '{n} sessions',
   'Sĩ số {a}/{b}': 'Enrolled {a}/{b}',
   'Bảo lưu': 'Pause',
   'Chuyển lớp': 'Transfer',
@@ -326,7 +324,6 @@ export const EN: Record<string, string> = {
   'Nhân sự': 'Staff',
   'Nhật ký': 'Activity log',
   'Nhật ký thao tác': 'Activity log',
-  'Ghi lại người sửa, hủy, giảm giá, hoàn tiền, đổi lịch và lý do.': 'Records who edited, cancelled, discounted, refunded or rescheduled, and why.',
   'Tìm': 'Search',
   'Tên người, lý do…': 'Name, reason…',
   'Hệ thống': 'System',
@@ -346,7 +343,6 @@ export const EN: Record<string, string> = {
   'Đang hoạt động': 'Active',
   'Sửa lớp': 'Edit class',
   'Sĩ số': 'Enrolled',
-  'Đã xếp {n} buổi': '{n} sessions scheduled',
   '{a}/{b} có mặt': '{a}/{b} present',
   'Chưa có lớp nào': 'No classes yet',
   'Cách dùng HOLO Preschool': 'How to use HOLO Preschool',

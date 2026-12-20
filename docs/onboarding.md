@@ -103,10 +103,10 @@ HOLO Daycare chép từ HOLO Preschool thì chép luôn module này.
    ```ts
    const payroll: TourDef = {
      id: 'payroll',
-     title: 'Tiền công giáo viên',
-     summary: 'Tính tiền công theo buổi dạy, chốt kỳ.',
+     title: 'Tiền lương',
+     summary: 'Bảng lương theo kỳ, chốt kỳ.',
      routes: ['/payroll'],            // nút ❓ ở màn này chạy tour
-     perms: ['payroll.view'],         // ai được thấy (theo packages/shared/src/roles.ts)
+     perms: ['payroll.view_all'],     // ai được thấy (theo packages/shared/src/roles.ts)
      steps: [
        { target: 'payroll-period', route: '/payroll', title: 'Chọn kỳ', body: '...', side: 'bottom' },
        { target: 'payroll-list', optional: true, title: '...', body: '...' },

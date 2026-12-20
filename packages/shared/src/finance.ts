@@ -53,7 +53,7 @@ export interface CashBookDto {
   feeTransfer: number;
   feeCard: number;
   /** Phiếu thu, phiếu hoàn trong ngày. */
-  payments: { code: string; kind: 'receipt' | 'refund'; studentName: string; method: PayMethod; amount: number; status: 'done' | 'void' }[];
+  payments: { code: string; kind: 'receipt' | 'refund'; childName: string; method: PayMethod; amount: number; status: 'done' | 'void' }[];
 }
 
 // ---------- tiền lương

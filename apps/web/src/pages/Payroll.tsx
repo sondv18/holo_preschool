@@ -64,7 +64,7 @@ export default function Payroll() {
             <Button variant="outline" onClick={() => window.print()}>
               <Printer size={16} /> {t('In')}
             </Button>
-            <Button variant="outline" onClick={() => void download(`/payroll/export?from=${p.from}&to=${p.to}`, 'tien-cong.xlsx').catch((e) => toast(errMsg(e), 'error'))}>
+            <Button variant="outline" onClick={() => void download(`/payroll/export?from=${p.from}&to=${p.to}`, 'tien-luong.xlsx').catch((e) => toast(errMsg(e), 'error'))}>
               <Download size={16} /> {t('Excel')}
             </Button>
             {can('payroll.close') && d && d.closed.length === 0 && (
