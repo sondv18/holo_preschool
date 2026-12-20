@@ -17,7 +17,7 @@ import { api } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
 import { fmtDate, fmtDateTime, fmtTime, todayIso } from '../lib/format.ts';
 import { useApp } from '../lib/store.ts';
-import { Badge, Button, Card, Empty, Field, Input, Loading, Modal, PageHeader, Select, Tabs, Textarea } from '../components/ui.tsx';
+import { Badge, Button, Card, Empty, Field, Input, Loading, Modal, PageHeader, Select, Tabs, Textarea, TimeInput } from '../components/ui.tsx';
 import { Avatar, CHILD_STATUS_COLORS, ChildForm, GuardianForm, ReasonDialog, STATE_COLORS, ageText, useAct } from '../components/kids.tsx';
 import { ChildFees } from '../components/fees.tsx';
 import { PlaceDialog } from './ClassDetail.tsx';
@@ -403,7 +403,7 @@ function CareTab({ d }: { d: ChildDetailDto }) {
           </div>
           <div className="mt-3 grid grid-cols-3 gap-2">
             <Input type="date" value={inc.day} onChange={(e) => setInc({ ...inc, day: e.target.value })} />
-            <Input type="time" value={inc.time} onChange={(e) => setInc({ ...inc, time: e.target.value })} />
+            <TimeInput value={inc.time} onChange={(v) => setInc({ ...inc, time: v })} />
             <Input placeholder={t('Loại (ngã, sốt…)')} value={inc.kind} onChange={(e) => setInc({ ...inc, kind: e.target.value })} />
             <Textarea className="col-span-3" rows={2} placeholder={t('Mô tả')} value={inc.description} onChange={(e) => setInc({ ...inc, description: e.target.value })} />
             <Input className="col-span-3" placeholder={t('Cách xử lý')} value={inc.action} onChange={(e) => setInc({ ...inc, action: e.target.value })} />

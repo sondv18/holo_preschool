@@ -123,6 +123,7 @@ export const EN: Record<string, string> = {
   'Nghỉ': 'Break',
   'Lý do (bắt buộc)': 'Reason (required)',
   'Giờ': 'Time',
+  'Phút': 'Minute',
   'Phiếu': 'Ticket',
   'Lý do': 'Reason',
   'Múi giờ': 'Time zone',

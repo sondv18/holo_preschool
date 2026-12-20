@@ -10,7 +10,7 @@ import { toast, useApp } from '../lib/store.ts';
 import { Appearance } from '../components/Appearance.tsx';
 import { LegalSummary } from '../components/Terms.tsx';
 import { fmtDateTime, fmtNum } from '../lib/format.ts';
-import { Button, Card, Field, Input, Loading, PageHeader, Select, Tabs } from '../components/ui.tsx';
+import { Button, Card, Field, Input, Loading, PageHeader, Select, Tabs, TimeInput } from '../components/ui.tsx';
 import { OnboardingSettingsCard } from '../onboarding/index.ts';
 
 type Tab = 'shop' | 'backup' | 'appearance' | 'account';
@@ -129,13 +129,13 @@ function Shop() {
             </Field>
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label={t('Giờ chốt suất ăn')} hint={t('Báo nghỉ trước giờ này của ngày nghỉ thì được hoàn tiền ăn ngày đó.')}>
-                <Input type="time" value={pol.mealCutoff} onChange={(e) => setPol({ ...pol, mealCutoff: e.target.value || pol.mealCutoff })} />
+                <TimeInput step={15} value={pol.mealCutoff} onChange={(v) => setPol({ ...pol, mealCutoff: v })} />
               </Field>
               <Field label={t('Tỷ lệ hoàn tiền ăn (%)')} hint={t('Phần trăm tiền ăn được hoàn cho ngày nghỉ có báo đúng hạn.')}>
                 {num('refundPercent', 100)}
               </Field>
               <Field label={t('Giờ đón muộn nhất')} hint={t('Giao trẻ sau giờ này cộng thời gian ân hạn thì tính phí đón muộn.')}>
-                <Input type="time" value={pol.pickupEnd} onChange={(e) => setPol({ ...pol, pickupEnd: e.target.value || pol.pickupEnd })} />
+                <TimeInput step={15} value={pol.pickupEnd} onChange={(v) => setPol({ ...pol, pickupEnd: v })} />
               </Field>
               <Field label={t('Ân hạn đón muộn (phút)')}>{num('lateGraceMinutes', 120)}</Field>
               <Field label={t('Mỗi block đón muộn (phút)')}>{num('lateBlockMinutes', 120)}</Field>
