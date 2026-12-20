@@ -15,17 +15,20 @@ type Role = 'manager' | 'office' | 'cashier' | 'teacher' | 'kitchen';
 
 export default function Staff() {
   const staff = useQuery({ queryKey: ['staff'], queryFn: () => api.get<StaffDto[]>('/staff') });
-  const users = useQuery({ queryKey: ['users'], queryFn: () => api.get<UserDto[]>('/users') });
+  // Tài khoản đăng nhập chỉ người có quyền users.manage (chủ trường) xem và sửa; quản lý vẫn khai hồ sơ nhân sự
+  const canUsers = useApp((x) => x.can)('users.manage');
+  const users = useQuery({ queryKey: ['users'], queryFn: () => api.get<UserDto[]>('/users'), enabled: canUsers });
   const canPay = useApp((x) => x.can)('payroll.manage');
   const salaries = useQuery({ queryKey: ['staff-salary', 'all'], queryFn: () => api.get<Record<string, number>>('/staff-salaries'), enabled: canPay });
   const [edit, setEdit] = useState<Person | 'new' | null>(null);
-  if (!staff.data || !users.data) return <Loading />;
+  if (!staff.data || (canUsers && !users.data)) return <Loading />;
+  const userList = canUsers ? (users.data ?? []) : [];
 
-  const byId = new Map(users.data.map((u) => [u.id, u]));
+  const byId = new Map(userList.map((u) => [u.id, u]));
   const linked = new Set(staff.data.map((s) => s.userId).filter(Boolean));
   const people: Person[] = [
     ...staff.data.map((s) => ({ staff: s, user: s.userId ? (byId.get(s.userId) ?? null) : null })),
-    ...users.data.filter((u) => !linked.has(u.id)).map((u) => ({ staff: null, user: u })),
+    ...userList.filter((u) => !linked.has(u.id)).map((u) => ({ staff: null, user: u })),
   ];
   // Người đang làm lên trước
   const working = (p: Person) => (p.staff ? p.staff.active : !!p.user?.active);
@@ -56,7 +59,7 @@ export default function Staff() {
                   <div className="font-medium">
                     {name} {!working(p) && <Badge>{t('Nghỉ việc')}</Badge>}
                   </div>
-                  <div className="text-xs text-slate-500">{p.user ? `@${p.user.username}` : t('Không có tài khoản đăng nhập')}</div>
+                  <div className="text-xs text-slate-500">{p.user ? `@${p.user.username}` : p.staff?.userId ? t('Có tài khoản đăng nhập') : t('Không có tài khoản đăng nhập')}</div>
                 </div>
                 <span className="w-32 text-sm text-slate-600 tabular">{p.staff?.phone || <span className="text-slate-300">—</span>}</span>
                 {canPay && (
@@ -85,6 +88,7 @@ function PersonDialog({ p, onClose }: { p: Person; onClose: () => void }) {
   const qc = useQueryClient();
   const { staff: s, user: u } = p;
   const owner = u?.role === 'owner';
+  const canUsers = useApp((x) => x.can)('users.manage');
   const [name, setName] = useState(s?.name ?? u?.fullName ?? '');
   const [phone, setPhone] = useState(s?.phone ?? '');
   const [isTeacher, setIsTeacher] = useState(s ? s.isTeacher : !u);
@@ -111,8 +115,9 @@ function PersonDialog({ p, onClose }: { p: Person; onClose: () => void }) {
     setBusy(true);
     try {
       // Tài khoản trước (dễ lỗi nhất: trùng tên đăng nhập, mật khẩu ngắn), rồi mới tới hồ sơ gắn với tài khoản đó
-      let userId = u?.id ?? null;
-      if (hasLogin) {
+      // Không có quyền tài khoản: giữ nguyên tài khoản đang gắn với hồ sơ
+      let userId = u?.id ?? (canUsers ? null : (s?.userId ?? null));
+      if (hasLogin && canUsers) {
         const body = { username, fullName: name, role, branchId: branchId || null, password: password || undefined, active: working ? canLogin : false };
         const r = u ? await api.put<UserDto>(`/users/${u.id}`, body) : await api.post<UserDto>('/users', body);
         userId = r.id;
@@ -203,6 +208,7 @@ function PersonDialog({ p, onClose }: { p: Person; onClose: () => void }) {
             </div>
           )}
 
+          {canUsers && (
           <div className="rounded-lg border border-slate-200 p-3">
             <label className="flex items-center gap-2 text-sm font-medium">
               <input type="checkbox" checked={hasLogin} disabled={!!u} onChange={(e) => setHasLogin(e.target.checked)} /> {t('Có tài khoản đăng nhập')}
@@ -248,6 +254,7 @@ function PersonDialog({ p, onClose }: { p: Person; onClose: () => void }) {
               </div>
             )}
           </div>
+          )}
         </div>
       </div>
     </Modal>
