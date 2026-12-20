@@ -17,7 +17,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("HOLO Preschool")]
 [assembly: AssemblyProduct("HOLO Preschool")]
-[assembly: AssemblyDescription("Quan ly quan cat toc - GPL-3.0-or-later")]
+[assembly: AssemblyDescription("Quan ly truong mam non - GPL-3.0-or-later")]
 [assembly: AssemblyCopyright("HOLO Preschool contributors - GPL-3.0-or-later")]
 
 namespace PreschoolHoloAI
