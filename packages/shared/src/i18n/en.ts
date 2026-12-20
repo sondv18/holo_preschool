@@ -848,6 +848,7 @@ export const EN: Record<string, string> = {
   'Ngày {d} đã kiểm két, điều chỉnh bằng phiếu hoàn hoặc khoản điều chỉnh': 'Day {d} is already closed; use a refund or an adjustment',
   'Món nằm ngoài tuần đang sửa': 'Dish is outside the week being edited',
   'Kỳ lương {a} đến {b} đã chốt, chủ trường mở chốt mới sửa được': 'Payroll {a} to {b} is closed; the owner must reopen it first',
+  'Mức lương mới áp dụng vào kỳ đã chốt {a} đến {b}; chọn ngày áp dụng sau kỳ đó hoặc chủ trường mở chốt trước': 'The new salary would apply to the closed payroll {a} to {b}; choose a start date after it or ask the owner to reopen it',
   'Đã có kỳ chốt {a} đến {b} trùng khoảng này': 'A closed period {a} to {b} overlaps this range',
   'Kỳ lương đang chốt': 'Payroll period is closed',
   'Khoản lương': 'Payroll item',
