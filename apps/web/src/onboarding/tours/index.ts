@@ -297,6 +297,84 @@ const fees: TourDef = {
   ],
 };
 
+const cash: TourDef = {
+  id: 'cash',
+  title: 'Thu chi và kiểm két',
+  screen: 'Thu chi',
+  summary: 'Sổ quỹ tiền mặt theo ngày, phiếu thu chi khác, kiểm két cuối ngày.',
+  routes: ['/cash'],
+  perms: ['cash.manage'],
+  steps: [
+    {
+      target: 'cash-book',
+      route: '/cash',
+      title: 'Sổ quỹ tiền mặt',
+      body: 'Tiền mặt của phiếu thu học phí và phiếu hoàn phí tự vào sổ. Tồn đầu lấy từ lần kiểm két trước, cộng thu, trừ chi ra tồn cuối dự kiến. Dòng dưới cùng là tiền chuyển khoản trong ngày để đối chiếu sao kê.',
+      side: 'right',
+    },
+    {
+      target: 'cash-day',
+      title: 'Chọn ngày',
+      body: 'Mặc định là hôm nay. Chọn ngày khác để xem lại sổ quỹ và phiếu thu chi của ngày đó.',
+      side: 'bottom',
+    },
+    {
+      target: 'cash-entry',
+      title: 'Phiếu thu, phiếu chi khác',
+      body: 'Ghi các khoản ngoài học phí: bán đồng phục, tiền chợ cho bếp, mặt bằng, điện nước, đồ dùng học liệu, ứng lương. Chi nhóm Thực phẩm được báo cáo đem so với tiền ăn đã thu.',
+      side: 'bottom',
+    },
+    {
+      target: 'cash-count',
+      title: 'Kiểm két cuối ngày',
+      body: 'Đếm tiền mặt thật trong két và nhập vào, phần mềm báo khớp, thừa hay thiếu so với sổ. Số đếm được là tồn đầu của ngày hôm sau.',
+      side: 'bottom',
+    },
+    {
+      target: 'cash-entries',
+      title: 'Phiếu thu chi trong ngày',
+      body: 'Các phiếu đã ghi trong ngày, có người ghi và cách trả. Ghi nhầm thì xóa và ghi lại.',
+      side: 'top',
+    },
+  ],
+};
+
+const payroll: TourDef = {
+  id: 'payroll',
+  title: 'Tiền lương',
+  screen: 'Tiền lương',
+  summary: 'Lương cứng chia theo ngày, thưởng, phạt, tạm ứng, chốt kỳ lương.',
+  routes: ['/payroll'],
+  steps: [
+    {
+      target: 'payroll-table',
+      route: '/payroll',
+      title: 'Tiền lương từng người',
+      body: 'Còn nhận = lương cứng + thưởng − phạt − tạm ứng. Lương cứng khai ở hồ sơ nhân sự và tự chia theo số ngày của kỳ. Giáo viên, nhà bếp chỉ thấy lương của mình.',
+      side: 'top',
+    },
+    {
+      target: 'payroll-period',
+      title: 'Chọn kỳ',
+      body: 'Chọn tháng này, tháng trước hoặc khoảng ngày tùy ý để xem lương.',
+      side: 'bottom',
+    },
+    {
+      target: 'payroll-actions',
+      title: 'Điều chỉnh, in, xuất Excel',
+      body: 'Quản lý ghi thưởng, phạt, tạm ứng cho từng người. In bảng hoặc tải Excel để trả lương. Cuối kỳ chủ bấm Chốt kỳ: các khoản lương trong kỳ không sửa được nữa, muốn sửa phải mở chốt có lý do.',
+      side: 'bottom',
+    },
+    {
+      target: 'payroll-items',
+      optional: true,
+      title: 'Khoản điều chỉnh trong kỳ',
+      body: 'Danh sách thưởng, phạt, tạm ứng đã ghi, có ngày và người ghi. Xóa được khi kỳ chưa chốt.',
+      side: 'top',
+    },
+  ],
+};
+
 const reports: TourDef = {
   id: 'reports',
   title: 'Báo cáo',
@@ -328,18 +406,18 @@ const reports: TourDef = {
   ],
 };
 
-export const TOURS: TourDef[] = [welcome, schoolInfo, catalog, staff, classes, children, attendance, meals, fees, reports];
+export const TOURS: TourDef[] = [welcome, schoolInfo, catalog, staff, classes, children, attendance, meals, fees, cash, payroll, reports];
 
 /**
  * Hành trình đầy đủ theo thứ tự nghiệp vụ trường mầm non: cài đặt trường → năm học, phụ phí, phòng → giáo viên
- * → lớp → trẻ, phụ huynh, người đón → điểm danh, giao trẻ → suất ăn, thực đơn → học phí → báo cáo.
- * Màn người dùng không có quyền thì tự bỏ qua (giáo viên: Tổng quan → Lớp → Trẻ → Điểm danh → Suất ăn).
+ * → lớp → trẻ, phụ huynh, người đón → điểm danh, giao trẻ → suất ăn, thực đơn → học phí → thu chi → tiền lương → báo cáo.
+ * Màn người dùng không có quyền thì tự bỏ qua (giáo viên: Tổng quan → Lớp → Trẻ → Điểm danh → Suất ăn → Tiền lương).
  */
 export const FULL_JOURNEY: JourneyDef = {
   id: 'journey-full',
   title: 'Hướng dẫn đầy đủ',
   summary: 'Đi lần lượt qua các màn chính, từ cài đặt trường, mở lớp, nhập hồ sơ trẻ tới điểm danh, suất ăn, học phí và báo cáo.',
-  tourIds: ['welcome', 'school-info', 'catalog', 'staff', 'classes', 'children', 'attendance', 'meals', 'fees', 'reports'],
+  tourIds: ['welcome', 'school-info', 'catalog', 'staff', 'classes', 'children', 'attendance', 'meals', 'fees', 'cash', 'payroll', 'reports'],
   autoStartRoles: ['owner'],
 };
 export const JOURNEYS: JourneyDef[] = [FULL_JOURNEY];
