@@ -1,6 +1,6 @@
 {
   "name": "holo-preschool",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": true,
   "type": "module",
   "description": "HOLO Preschool - quản lý trường mầm non: lớp theo độ tuổi, hồ sơ trẻ và người đón, điểm danh, đón trả, suất ăn, học phí tháng; chạy trên máy hoặc trên VPS",
